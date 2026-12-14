@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Vazirmatn Variable', 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: 'Vazirmatn Variable', 'Vazirmatn', 'IRANSansX', 'Segoe UI', Tahoma, sans-serif;
+  }
+
+  /* حذف فلش‌های پیش‌فرض input number برای ظاهر تمیزتر صندوق */
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@keyframes scanFlash {
+  0% {
+    background-color: rgb(167 243 208);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.animate-scan-flash {
+  animation: scanFlash 0.9s ease-out;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-receipt,
+  #printable-receipt * {
+    visibility: visible !important;
+  }
+  #printable-receipt {
+    position: fixed;
+    inset: 0;
+    width: 80mm;
+    margin: 0 auto;
+    padding: 8px;
+    background: white;
+    color: black;
+  }
+}

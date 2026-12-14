@@ -1,0 +1,19 @@
+appId: ir.taraz.pos
+productName: Taraz POS
+electronVersion: "36.9.5"
+electronDist: ../../node_modules/electron/dist
+directories:
+  output: dist
+asar: true
+files:
+  - out/**/*
+  - package.json
+  - "!node_modules/**/*"
+win:
+  target:
+    - target: portable
+      arch:
+        - x64
+  signAndEditExecutable: false
+portable:
+  artifactName: Taraz-POS-Portable-${version}.exe

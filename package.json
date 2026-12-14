@@ -1,0 +1,21 @@
+{
+  "name": "taraz-retail-suite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "سیستم مدیریت انبار و فروش خرده فروشی (Next.js Dashboard + Electron POS)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:pos": "npm --workspace=@taraz/electron-pos run dev",
+    "build:pos": "npm --workspace=@taraz/electron-pos run build",
+    "dist:pos": "npm --workspace=@taraz/electron-pos run dist:win",
+    "test:pos": "npm --workspace=@taraz/electron-pos run test",
+    "typecheck:pos": "npm --workspace=@taraz/electron-pos run typecheck"
+  },
+  "allowScripts": {
+    "electron@36.9.5": true,
+    "esbuild@0.25.12": true
+  }
+}
